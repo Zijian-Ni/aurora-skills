@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: aurora-skills
+
+      - uses: actions/checkout@v4
+        with:
+          repository: Zijian-Ni/skill-distillery
+          path: skill-distillery
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Build skill-distillery (suite linter + scanner)
+        working-directory: skill-distillery
+        run: npm ci && npm run build
+
+      - name: Test aurora-skills
+        working-directory: aurora-skills
+        env:
+          SKILL_DISTILLERY_CLI: ${{ github.workspace }}/skill-distillery/dist/src/cli.js
+        run: npm test

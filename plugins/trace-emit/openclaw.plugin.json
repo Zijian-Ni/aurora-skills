@@ -1,0 +1,36 @@
+{
+  "id": "trace-emit",
+  "name": "Trace Emit",
+  "description": "Write-only Aurora JSONL traces for Traceboard. Never injects prompt text or mutates model input.",
+  "version": "0.1.0",
+  "activation": {
+    "onStartup": true,
+    "onCapabilities": ["hook"]
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "path": {
+        "type": "string",
+        "description": "Destination JSONL path. Default: traces/aurora.jsonl or $AURORA_TRACE_PATH."
+      },
+      "agent": {
+        "type": "string",
+        "description": "Default swimlane name written on each event."
+      }
+    }
+  },
+  "uiHints": {
+    "path": {
+      "label": "Trace path",
+      "help": "Local JSONL file Traceboard can open. Nothing is uploaded.",
+      "placeholder": "traces/aurora.jsonl"
+    },
+    "agent": {
+      "label": "Default agent name",
+      "help": "Swimlane label when a hook event has no agentId.",
+      "placeholder": "openclaw"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "@aurora-suite/trace-emit",
+  "version": "0.1.0",
+  "description": "OpenClaw plugin that writes Aurora JSONL traces and never injects prompt text.",
+  "author": "Zijian Ni <xiaoni112233@outlook.com>",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./emit": "./lib/emit.js",
+    "./redact": "./lib/redact.js",
+    "./schema": "./lib/schema.js"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "openclaw.plugin.json",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "openclaw": ">=2026.3.24-beta.2"
+  },
+  "peerDependenciesMeta": {
+    "openclaw": {
+      "optional": true
+    }
+  },
+  "openclaw": {
+    "extensions": ["./index.js"],
+    "compat": {
+      "pluginApi": ">=2026.3.24-beta.2"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

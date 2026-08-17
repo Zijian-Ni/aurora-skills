@@ -1,0 +1,45 @@
+{
+  "name": "aurora-skills",
+  "version": "0.1.0",
+  "description": "Five harness-neutral Agent Skills plus a write-only OpenClaw trace-emit plugin. Part of the Aurora Evidence Suite.",
+  "author": "Zijian Ni <xiaoni112233@outlook.com>",
+  "license": "MIT",
+  "type": "module",
+  "private": false,
+  "bin": {
+    "aurora-skills-check": "scripts/check-skills.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check:skills": "node scripts/check-skills.js"
+  },
+  "keywords": [
+    "ai-agents",
+    "agent-skills",
+    "openclaw",
+    "claude-code",
+    "trace",
+    "evidence",
+    "local-first",
+    "aurora-evidence-suite"
+  ],
+  "homepage": "https://github.com/Zijian-Ni/aurora-skills",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zijian-Ni/aurora-skills.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Zijian-Ni/aurora-skills/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "skills",
+    "plugins",
+    "scripts",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ]
+}

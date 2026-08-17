@@ -1,0 +1,40 @@
+name: Bug report
+description: A skill led you wrong, or trace-emit wrote something it should not
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Redact secrets before pasting traces or command output.**
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which artifact?
+      options:
+        - evidence-pack
+        - safe-shell
+        - ledger-discipline
+        - daily-ops-brief
+        - bilingual-release
+        - plugins/trace-emit
+        - npm test / CI
+        - docs
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What you did, what you expected, what happened
+    validations:
+      required: true
+  - type: textarea
+    id: commands
+    attributes:
+      label: Commands and output (redacted)
+      description: The skill's own rule — a claim without a command is not evidence.
+      render: shell
+  - type: input
+    id: version
+    attributes:
+      label: aurora-skills version / commit and Node version
+      placeholder: "0.1.0 / Node 20.11.0"

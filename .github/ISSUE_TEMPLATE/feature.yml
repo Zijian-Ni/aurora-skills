@@ -1,0 +1,37 @@
+name: Feature request
+description: A missing procedure, a clearer lesson, or a new observation-only hook
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of request is this?
+      options:
+        - Improve an existing skill
+        - New skill (make the case it belongs in this pack)
+        - trace-emit observation (write-only; no prompt injection)
+        - Docs / bilingual drift
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this matters
+      description: Who is blocked without it, and what do they do today instead?
+    validations:
+      required: true
+  - type: textarea
+    id: procedure
+    attributes:
+      label: The procedure you wish had existed
+      description: Write it as steps plus the commands a second reader would run.
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Constraints acknowledged
+      options:
+        - label: Skills stay harness-neutral; harness-specific steps are labelled
+        - label: Dangerous examples will not ship as runnable bash fences
+        - label: trace-emit remains write-only (no prompt hooks, no message mutation)
+        - label: EN and 中文 will state the same facts
